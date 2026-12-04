@@ -1,10 +1,15 @@
 package com.example.libertiesevents;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.view.MenuItem;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.auth.FirebaseAuth;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -12,11 +17,33 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        // bottom nav bar that swaps fragments
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_nav_bar);
+        bottomNavigationView.setSelectedItemId(R.id.nav_events);
+        replaceFragment(new EventsFragment());
+
+        bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                int itemId = item.getItemId();
+                if (itemId == R.id.nav_events) {
+                    replaceFragment(new EventsFragment());
+                    return true;
+                } else if (itemId == R.id.nav_my) {
+                    replaceFragment(new MyEventsFragment());
+                    return true;
+                }
+                return false;
+            }
+        });
     }
 
-    public void signOut(View view) {
-        FirebaseAuth.getInstance().signOut();
-        startActivity(new Intent(this, AuthActivity.class));
-        finish();
+    // swaps the fragment shown in the place_holder FrameLayout
+    private void replaceFragment(Fragment fragment) {
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+        transaction.replace(R.id.place_holder, fragment);
+        transaction.commit();
     }
 }

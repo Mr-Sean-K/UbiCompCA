@@ -24,6 +24,7 @@
         <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".AdminActivity" android:exported="false" />
         <activity android:name=".AdminSurveyActivity" android:exported="false" />
+        <activity android:name=".EventDetailActivity" android:exported="false" />
 
 
     </application>

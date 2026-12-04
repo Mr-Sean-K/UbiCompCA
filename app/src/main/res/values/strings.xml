@@ -8,4 +8,14 @@
         <item>Community Services</item>
         <item>Local Business</item>
     </string-array>
+
+    <string-array name="categories">
+        <item>All</item>
+        <item>Classes &amp; Workshops</item>
+        <item>Arts &amp; Culture</item>
+        <item>Health &amp; Fitness</item>
+        <item>Family &amp; Kids</item>
+        <item>Community Services</item>
+        <item>Local Business</item>
+    </string-array>
 </resources>

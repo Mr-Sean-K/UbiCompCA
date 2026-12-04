@@ -33,6 +33,8 @@ public class Event {
         return title + "\n" + formatDate(startTime) + "  ·  " + category;
     }
 
+    public boolean stillOn() { return type.equals("service") || startTime > System.currentTimeMillis(); }
+
     public static String formatDate(long millis)
     {
         SimpleDateFormat sdf = new SimpleDateFormat("EEE dd MMM yyyy, HH:mm", Locale.getDefault());
