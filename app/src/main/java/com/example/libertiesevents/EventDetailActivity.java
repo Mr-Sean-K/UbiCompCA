@@ -98,7 +98,7 @@ public class EventDetailActivity extends AppCompatActivity {
 
     // share event with friends (optional feature)
     // createChooser shows the share sheet (https://developer.android.com/training/sharing/send)
-    public void shareClick(View view) {
+    public void share(View view) {
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
         sendIntent.putExtra(Intent.EXTRA_TEXT, "Join me at " + event.title + " - "
@@ -109,7 +109,7 @@ public class EventDetailActivity extends AppCompatActivity {
 
     // Directions (optional feature) opens Google Maps at the event
     // code source: https://developer.android.com/guide/components/intents-common#Maps
-    public void directionsClick(View view) {
+    public void directions(View view) {
         Uri location = Uri.parse("geo:0,0?q=" + event.latitude + "," + event.longitude);
         startActivity(new Intent(Intent.ACTION_VIEW, location));
     }
