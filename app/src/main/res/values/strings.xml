@@ -1,21 +1,25 @@
 <resources>
     <string name="app_name">LibertiesEvents</string>
     <string-array name="categories_admin">
-        <item>Classes &amp; Workshops</item>
+        <item>Advice &amp; Support</item>
         <item>Arts &amp; Culture</item>
-        <item>Health &amp; Fitness</item>
-        <item>Family &amp; Kids</item>
-        <item>Community Services</item>
-        <item>Local Business</item>
+        <item>Education &amp; Skills</item>
+        <item>Environment &amp; Volunteering</item>
+        <item>Family &amp; Youth</item>
+        <item>Health &amp; Wellbeing</item>
+        <item>Social &amp; Integration</item>
+        <item>Sustainability &amp; Makers</item>
     </string-array>
 
     <string-array name="categories">
         <item>All</item>
-        <item>Classes &amp; Workshops</item>
+        <item>Advice &amp; Support</item>
         <item>Arts &amp; Culture</item>
-        <item>Health &amp; Fitness</item>
-        <item>Family &amp; Kids</item>
-        <item>Community Services</item>
-        <item>Local Business</item>
+        <item>Education &amp; Skills</item>
+        <item>Environment &amp; Volunteering</item>
+        <item>Family &amp; Youth</item>
+        <item>Health &amp; Wellbeing</item>
+        <item>Social &amp; Integration</item>
+        <item>Sustainability &amp; Makers</item>
     </string-array>
 </resources>
