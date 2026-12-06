@@ -42,4 +42,5 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation(libs.firebase.database)
     implementation(libs.firebase.auth)
+    implementation(libs.play.services.maps)
 }

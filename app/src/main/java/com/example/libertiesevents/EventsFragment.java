@@ -16,6 +16,11 @@ import android.widget.Button;
 import android.widget.Spinner;
 import android.content.Intent;
 import android.widget.AdapterView;
+import android.content.Context;
+import android.location.Location;
+import android.location.LocationManager;
+import android.widget.CheckBox;
+import android.widget.Toast;
 
 public class EventsFragment extends Fragment {
 
@@ -24,12 +29,14 @@ public class EventsFragment extends Fragment {
     ArrayList<String> rows = new ArrayList<>();
     ArrayAdapter<String> adapter;
     Spinner categorySpinner;
+    CheckBox nearMeCheck;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_events, container, false);
 
         categorySpinner = view.findViewById(R.id.categorySpinner);
+        nearMeCheck = view.findViewById(R.id.nearMeCheck);
 
         Button filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(new View.OnClickListener() {
@@ -78,10 +85,33 @@ public class EventsFragment extends Fragment {
     private void showEvents() {
         String category = categorySpinner.getSelectedItem().toString();
 
+        // get the phone's last known location
+        Location me = null;
+        if (nearMeCheck.isChecked()) {
+            LocationManager lm = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+            try {
+                me = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+            } catch (SecurityException ex) {
+                // permission not given
+            }
+            if (me == null) {
+                Toast.makeText(getActivity(), "Location not available", Toast.LENGTH_SHORT).show();
+                nearMeCheck.setChecked(false);
+            }
+        }
+
         shownEvents.clear();
         rows.clear();
         for (Event e : allEvents) {
             if (!category.equals("All") && !category.equals(e.category)) continue;
+
+            if (me != null) {
+                // EXTERNAL: distance in metres between me and the event
+                float[] distance = new float[1];
+                Location.distanceBetween(me.getLatitude(), me.getLongitude(), e.latitude, e.longitude, distance);
+                if (distance[0] > 1000) continue;
+            }
+
             shownEvents.add(e);
             rows.add(e.listText());
         }

@@ -14,6 +14,8 @@ import android.widget.Toast;
 import com.google.firebase.auth.FirebaseAuth;
 import android.content.Intent;
 import android.net.Uri;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 
 
 public class EventDetailActivity extends AppCompatActivity {
@@ -78,11 +80,19 @@ public class EventDetailActivity extends AppCompatActivity {
             Toast.makeText(this, "Subscribed", Toast.LENGTH_SHORT).show();
             button.setText("Unsubscribe");
             isSubscribed = true;
+
+            // reminder 1 hour before the event start
+            AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+            alarmManager.set(AlarmManager.RTC_WAKEUP, event.startTime - 60 * 60 * 1000, reminderIntent());
         } else {
             db.child("subscriptions").child(uid).child(eventId).removeValue();
             Toast.makeText(this, "Unsubscribed", Toast.LENGTH_SHORT).show();
             button.setText("Subscribe");
             isSubscribed = false;
+
+            // cancel the reminder
+            AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+            alarmManager.cancel(reminderIntent());
         }
     }
 
@@ -102,5 +112,19 @@ public class EventDetailActivity extends AppCompatActivity {
     public void directionsClick(View view) {
         Uri location = Uri.parse("geo:0,0?q=" + event.latitude + "," + event.longitude);
         startActivity(new Intent(Intent.ACTION_VIEW, location));
+    }
+
+    // alarm that triggers ReminderReceiver, eventId.hashCode() gives each event its own alarm.
+    private PendingIntent reminderIntent() {
+        Intent intent = new Intent(this, ReminderReceiver.class);
+        intent.putExtra("title", event.title);
+        return PendingIntent.getBroadcast(this, 234324243, intent, PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    // give feedback button
+    public void survey(View view) {
+        Intent i = new Intent(this, SurveyActivity.class);
+        i.putExtra("eventId", eventId);
+        startActivity(i);
     }
 }

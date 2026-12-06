@@ -18,6 +18,12 @@
         android:layout_height="48dp"
         android:entries="@array/categories" />
 
+    <CheckBox
+        android:id="@+id/nearMeCheck"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Near me (within 1 km)" />
+
     <Button
         android:id="@+id/filterButton"
         android:layout_width="match_parent"

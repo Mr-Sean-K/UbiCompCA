@@ -45,6 +45,38 @@ public class AdminSurveyActivity extends AppCompatActivity {
             public void onCancelled(DatabaseError databaseError) {
             }
         });
+
+        // survey results: average for each question, plus comments
+        db.child("surveyResponses").child(eventId).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                int count = 0;
+                int total1 = 0, total2 = 0, total3 = 0;
+                String comments = "";
+
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    SurveyResponse r = snapshot.getValue(SurveyResponse.class);
+                    count++;
+                    total1 += r.answer1;
+                    total2 += r.answer2;
+                    total3 += r.answer3;
+                    comments += "- " + r.comment + "\n";
+                }
+
+                if (count > 0) {
+                    ((TextView) findViewById(R.id.resultsView)).setText(
+                            "Responses: " + count
+                                    + "\nQ1 average: " + (total1 / (double) count)
+                                    + "\nQ2 average: " + (total2 / (double) count)
+                                    + "\nQ3 average: " + (total3 / (double) count)
+                                    + "\n\nComments:\n" + comments);
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+            }
+        });
     }
 
     // save survey button

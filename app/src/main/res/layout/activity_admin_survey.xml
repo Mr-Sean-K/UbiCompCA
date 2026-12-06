@@ -60,5 +60,12 @@
             android:onClick="saveSurvey"
             android:text="Save Survey" />
 
+        <TextView
+            android:id="@+id/resultsView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="No responses yet." />
+
     </LinearLayout>
 </ScrollView>

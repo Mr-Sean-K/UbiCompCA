@@ -8,8 +8,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import android.Manifest;
+import androidx.core.app.ActivityCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -17,6 +18,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        ActivityCompat.requestPermissions(this, new String[]{
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.POST_NOTIFICATIONS}, 1);
 
         // bottom nav bar that swaps fragments
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_nav_bar);
@@ -29,6 +35,12 @@ public class MainActivity extends AppCompatActivity {
                 int itemId = item.getItemId();
                 if (itemId == R.id.nav_events) {
                     replaceFragment(new EventsFragment());
+                    return true;
+                } else if (itemId == R.id.nav_map) {
+                    replaceFragment(new MapTabFragment());
+                    return true;
+                } else if (itemId == R.id.nav_calendar) {
+                    replaceFragment(new CalendarFragment());
                     return true;
                 } else if (itemId == R.id.nav_my) {
                     replaceFragment(new MyEventsFragment());
